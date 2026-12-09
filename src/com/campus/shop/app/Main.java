@@ -20,7 +20,7 @@ public class Main {
         System.out.println("Products created: " + Product.getTotalProducts());
         // Task 5: call toBaht and withVat directly without PriceUtil.
         System.out.println("Pen with VAT: " + toBaht(withVat(15.0)));
-        System.out.println("Bag 20% off: " + PriceUtil.toBaht(PriceUtil.applyDiscount(250.0, 20)));
+        System.out.println("Bag 20% off: " + toBaht(PriceUtil.applyDiscount(250.0, 20)));
         System.out.print("Cheaper: ");
         Product.cheaper(p1, p2).printInfo();
 
