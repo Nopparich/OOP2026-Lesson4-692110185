@@ -1,4 +1,6 @@
-// Lab 3 - Task 1: move this file to src/com/campus/shop/model/
+// Task 1: move this file to src/com/campus/shop/model/ and set package
+package com.campus.shop.model;
+
 public class Product {
     String code;
     String name;
@@ -9,11 +11,13 @@ public class Product {
     static int totalProducts = 0;
     int id;
 
-    static final double VAT = 0.07;
+    // Task 2: constant VAT may be public across packages
+    public static final double VAT = 0.07;
     static final int LOW_STOCK = 5;
     static final int MAX_STOCK = 500;
 
-    Product(String code, String name, double price, int stock, String category) {
+    // Task 2: make constructors public for use outside model package
+    public Product(String code, String name, double price, int stock, String category) {
         this.code = code;
         this.name = name;
         this.price = price;
@@ -23,11 +27,13 @@ public class Product {
         this.id = totalProducts;
     }
 
-    Product(String code, String name, double price) {
+    // Task 2: public short constructor
+    public Product(String code, String name, double price) {
         this(code, name, price, 0, "General");
     }
 
-    void printInfo() {
+    // Task 2: public printInfo() called from other packages
+    public void printInfo() {
         System.out.println(code + " " + name + " - " + price + " THB (stock: " + stock + ")");
     }
 
@@ -49,11 +55,13 @@ public class Product {
         if (stock > MAX_STOCK) stock = MAX_STOCK;
     }
 
-    static int getTotalProducts() {
+    // Task 2: public static methods required outside model package
+    public static int getTotalProducts() {
         return totalProducts;
     }
 
-    static Product cheaper(Product a, Product b) {
+    // Task 2: public static cheaper method
+    public static Product cheaper(Product a, Product b) {
         if (b.price < a.price) return b;
         return a;
     }

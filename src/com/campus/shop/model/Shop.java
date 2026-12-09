@@ -1,16 +1,20 @@
-// Lab 3 - Task 1: move this file to src/com/campus/shop/model/
+// Task 1: move this file to src/com/campus/shop/model/ and set package
+package com.campus.shop.model;
+
 public class Shop {
     String name;
     Product[] items;
     int count;
 
-    Shop(String name) {
+    // Task 2: make constructor public so other packages (such as app) can create Shop
+    public Shop(String name) {
         this.name = name;
         this.items = new Product[5];
         this.count = 0;
     }
 
-    boolean addProduct(Product p) {
+    // Task 2: make addProduct public so Main in app package can add products
+    public boolean addProduct(Product p) {
         if (count >= items.length) {
             return false;
         }
@@ -42,7 +46,8 @@ public class Shop {
         }
     }
 
-    void printSummary() {
+    // Task 2: make printSummary public so Main in app package can call it
+    public void printSummary() {
         System.out.println("Shop: " + name + " (" + count + " products)");
         System.out.println("Total stock value: " + totalStockValue() + " THB");
     }
